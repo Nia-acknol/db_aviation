@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aviation DB - Gestion complète</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Aviation DB - Gestion complète</h1>
+
+<!-- Onglets -->
+<div class="tabs">
+  <button class="active" onclick="showTab('employees', this)">Employés</button>
+  <button onclick="showTab('flights', this)">Vols</button>
+  <button onclick="showTab('roles', this)">Rôles</button>
+  <button onclick="showTab('airports', this)">Aéroports</button>
+  <button onclick="showTab('contracts', this)">Contrats</button>
+  <button onclick="showTab('clients', this)">Clients</button>
+  <button onclick="showTab('invoices', this)">Factures</button>
+  <button onclick="showTab('crew', this)">Équipage</button>
+  <button onclick="showTab('stock', this)">Stock & Maintenance</button>
+</div>
+
+<!-- EMPLOYEES -->
+<div id="employees" class="tab">
+  <div class="form-section">
+    <h2>Ajouter / Modifier un employé</h2>
+    <input type="hidden" id="empId">
+    <input type="text" id="empFirst" placeholder="Prénom">
+    <input type="text" id="empLast" placeholder="Nom">
+    <input type="text" id="empRole" placeholder="Rôle">
+    <input type="number" id="empBase" placeholder="ID Aéroport">
+    <button class="btn-add" onclick="submitEmployee()">Ajouter / Modifier</button>
+  </div>
+  <div id="employeesTable">Chargement...</div>
+</div>
+
+<!-- FLIGHTS -->
+<div id="flights" class="tab" style="display:none;">
+  <div class="form-section">
+    <h2>Ajouter / Modifier un vol</h2>
+    <input type="hidden" id="flightId">
+    <input type="text" id="flightNum" placeholder="Numéro de vol">
+    <input type="number" id="flightFrom" placeholder="ID Aéroport départ">
+    <input type="number" id="flightTo" placeholder="ID Aéroport arrivée">
+    <input type="datetime-local" id="flightDep">
+    <input type="datetime-local" id="flightArr">
+    <input type="text" id="flightStatus" placeholder="Statut">
+    <button class="btn-add" onclick="submitFlight()">Ajouter / Modifier</button>
+  </div>
+  <div id="flightsTable">Chargement...</div>
+</div>
+
+<!-- ROLES -->
+<div id="roles" class="tab" style="display:none">
+  <h2>Rôles</h2>
+  <div class="form-section">
+    <input type="hidden" id="roleId">
+    <input type="text" id="roleName" placeholder="Nom du rôle">
+    <button class="btn-add" onclick="submitRole()">Ajouter / Modifier</button>
+  </div>
+  <div id="rolesTable">Chargement...</div>
+</div>
+
+<!-- AIRPORTS -->
+<div id="airports" class="tab" style="display:none">
+  <h2>Aéroports</h2>
+  <div class="form-section">
+    <input type="hidden" id="airportId">
+    <input type="text" id="airportCode" placeholder="Code IATA">
+    <input type="text" id="airportName" placeholder="Nom">
+    <input type="text" id="airportCity" placeholder="Ville">
+    <button class="btn-add" onclick="submitAirport()">Ajouter / Modifier</button>
+  </div>
+  <div id="airportsTable">Chargement...</div>
+</div>
+
+<!-- CONTRACTS -->
+<div id="contracts" class="tab" style="display:none">
+  <h2>Contrats</h2>
+  <div class="form-section">
+    <input type="number" id="contractClient" placeholder="ID Client">
+    <input type="date" id="contractStart">
+    <input type="date" id="contractEnd">
+    <input type="text" id="contractType" placeholder="Type">
+    <button class="btn-add" onclick="submitContract()">Ajouter</button>
+  </div>
+  <div id="contractsTable"></div>
+</div>
+
+<!-- CLIENTS -->
+<div id="clients" class="tab" style="display:none">
+  <h2>Clients</h2>
+  <div class="form-section">
+    <input type="text" id="clientFirst" placeholder="Prénom">
+    <input type="text" id="clientLast" placeholder="Nom">
+    <input type="email" id="clientEmail" placeholder="Email">
+    <input type="text" id="clientPhone" placeholder="Téléphone">
+    <button class="btn-add" onclick="submitClient()">Ajouter</button>
+  </div>
+  <div id="clientsTable"></div>
+</div>
+
+<!-- INVOICES -->
+<div id="invoices" class="tab" style="display:none">
+  <h2>Factures & Paiements</h2>
+  <div class="form-section">
+    <input type="number" id="invoiceClient" placeholder="ID Client">
+    <input type="number" id="invoiceAmount" placeholder="Montant">
+    <input type="date" id="invoiceDate">
+    <input type="text" id="invoiceStatus" placeholder="Statut">
+    <button class="btn-add" onclick="submitInvoice()">Ajouter</button>
+  </div>
+  <div id="invoicesTable"></div>
+</div>
+
+<!-- CREW -->
+<div id="crew" class="tab" style="display:none">
+  <h2>Équipage</h2>
+  <div class="form-section">
+    <input type="text" id="crewFirst" placeholder="Prénom">
+    <input type="text" id="crewLast" placeholder="Nom">
+    <input type="text" id="crewRole" placeholder="Rôle">
+    <button class="btn-add" onclick="submitCrew()">Ajouter</button>
+  </div>
+  <div id="crewTable"></div>
+</div>
+
+<!-- STOCK -->
+<div id="stock" class="tab" style="display:none">
+  <h2>Stock & Maintenance</h2>
+  <div class="form-section">
+    <input type="text" id="stockName" placeholder="Nom">
+    <input type="number" id="stockQty" placeholder="Quantité">
+    <input type="date" id="stockMaint">
+    <button class="btn-add" onclick="submitStock()">Ajouter</button>
+  </div>
+  <div id="stockTable"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

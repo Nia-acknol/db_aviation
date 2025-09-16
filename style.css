@@ -1,0 +1,57 @@
+body {
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding:20px;
+  max-width:1200px;
+  margin:auto;
+  background:#0c0f1d;
+  color:#e0e0ff;
+}
+
+h1,h2 { color:#0af; }
+
+.tabs button {
+  padding:8px 16px;
+  margin:2px;
+  border:none;
+  border-radius:6px;
+  background:#222;
+  color:#0af;
+  cursor:pointer;
+}
+.tabs button.active { background:#0af; color:#000; }
+
+.form-section {
+  margin:20px 0;
+  padding:15px;
+  background:rgba(30,30,60,0.7);
+  border-radius:12px;
+}
+
+table {
+  border-collapse: collapse;
+  width:100%;
+  margin-top:12px;
+  background:rgba(20,20,40,0.7);
+}
+th, td {
+  border:1px solid #ddd;
+  padding:8px;
+  text-align:left;
+}
+th {
+  background:#0af;
+  color:#000;
+}
+
+input, select {
+  padding:6px;
+  margin:4px;
+  border-radius:4px;
+  border:1px solid #0af;
+  background:rgba(20,20,40,0.7);
+  color:#fff;
+}
+
+button.btn-add { background:#00cec9; color:#000; }
+button.btn-edit { background:#f9ca24; color:#000; }
+button.btn-delete { background:#e74c3c; color:#fff; }
